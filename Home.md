@@ -10,5 +10,5 @@
 
 ## Infra
 
-- 🐳 [Dcoker](https://github.com/tmdgusya/Groom/wiki/Docker-Setting)
+- 🐳 [Docker](https://github.com/tmdgusya/Groom/wiki/Docker-Setting)
 
