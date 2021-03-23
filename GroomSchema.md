@@ -20,7 +20,7 @@ skip-character-set-client-handshake
 ## Table Schema
 
 ```sql
-CREATE TABLE User (
+CREATE TABLE user (
   id int PRIMARY KEY AUTO_INCREMENT,
   user_id char(20) UNIQUE NOT NULL,
   password char(15) NOT NULL,
@@ -30,7 +30,7 @@ CREATE TABLE User (
   updated_at timestamp
 );
 
-CREATE TABLE Post (
+CREATE TABLE post (
   id int PRIMARY KEY AUTO_INCREMENT,
   title varchar(255) NOT NULL,
   contents text,
@@ -41,7 +41,7 @@ CREATE TABLE Post (
   author int REFERENCES User (id)
 );
 
-CREATE TABLE Comment (
+CREATE TABLE comment (
   id int PRIMARY KEY AUTO_INCREMENT,
   contents text NOT NULL,
   deleted bit(1) NOT NULL,
@@ -51,7 +51,7 @@ CREATE TABLE Comment (
   post_id int REFERENCES Post (id)
 );
 
-CREATE TABLE Likes (
+CREATE TABLE likes (
   id int PRIMARY KEY AUTO_INCREMENT,
   post_id int REFERENCES Post (id),
   user_id int REFERENCES User (id)
