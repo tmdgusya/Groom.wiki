@@ -25,6 +25,7 @@ CREATE TABLE User (
   user_id char(20) UNIQUE NOT NULL,
   password char(15) NOT NULL,
   email char(30) NOT NULL,
+  authentication bit(1) NOT NULL,
   created_at timestamp,
   updated_at timestamp
 );
@@ -33,7 +34,7 @@ CREATE TABLE Post (
   id int PRIMARY KEY AUTO_INCREMENT,
   title varchar(255) NOT NULL,
   contents text,
-  created_at timestamp,
+  created_at timestamp NOT NULL,
   updated_at timestamp,
   deleted bit(1) NOT NULL,
   like_count bigint,
@@ -44,6 +45,8 @@ CREATE TABLE Comment (
   id int PRIMARY KEY AUTO_INCREMENT,
   contents text NOT NULL,
   deleted bit(1) NOT NULL,
+  created_at timestamp NOT NULL,
+  updated_at timestamp,
   author int REFERENCES User (id),
   post_id int REFERENCES Post (id)
 );
