@@ -23,7 +23,7 @@ skip-character-set-client-handshake
 CREATE TABLE User (
   id int PRIMARY KEY AUTO_INCREMENT,
   user_id char(20) UNIQUE NOT NULL,
-  password char(20) NOT NULL,
+  password char(15) NOT NULL,
   email char(30) NOT NULL,
   created_at timestamp,
   updated_at timestamp
