@@ -21,7 +21,7 @@ skip-character-set-client-handshake
 
 ```sql
 CREATE TABLE user (
-  id int PRIMARY KEY AUTO_INCREMENT,
+  id bigint PRIMARY KEY AUTO_INCREMENT,
   user_id char(20) UNIQUE NOT NULL,
   password char(15) NOT NULL,
   email char(30) NOT NULL,
@@ -31,29 +31,29 @@ CREATE TABLE user (
 );
 
 CREATE TABLE post (
-  id int PRIMARY KEY AUTO_INCREMENT,
+  id bigint PRIMARY KEY AUTO_INCREMENT,
   title varchar(255) NOT NULL,
   contents text,
   created_at timestamp NOT NULL,
   updated_at timestamp,
   deleted bit(1) NOT NULL,
   like_count bigint,
-  author int REFERENCES User (id)
+  author bigint REFERENCES User (id)
 );
 
 CREATE TABLE comment (
-  id int PRIMARY KEY AUTO_INCREMENT,
+  id bigint PRIMARY KEY AUTO_INCREMENT,
   contents text NOT NULL,
   deleted bit(1) NOT NULL,
   created_at timestamp NOT NULL,
   updated_at timestamp,
-  author int REFERENCES User (id),
-  post_id int REFERENCES Post (id)
+  author bigint REFERENCES User (id),
+  post_id bigint REFERENCES Post (id)
 );
 
 CREATE TABLE likes (
-  id int PRIMARY KEY AUTO_INCREMENT,
-  post_id int REFERENCES Post (id),
-  user_id int REFERENCES User (id)
+  id bigint PRIMARY KEY AUTO_INCREMENT,
+  post_id bigint REFERENCES Post (id),
+  user_id bigint REFERENCES User (id)
 );
 ```
