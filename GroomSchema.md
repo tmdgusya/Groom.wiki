@@ -22,9 +22,9 @@ skip-character-set-client-handshake
 ```sql
 CREATE TABLE user (
   id bigint PRIMARY KEY AUTO_INCREMENT,
-  user_id char(20) UNIQUE NOT NULL,
-  password char(15) NOT NULL,
-  email char(30) NOT NULL,
+  user_id varchar(20) UNIQUE NOT NULL,
+  password varchar(15) NOT NULL,
+  email varchar(30) NOT NULL,
   authentication bit(1) NOT NULL,
   created_at timestamp,
   updated_at timestamp
