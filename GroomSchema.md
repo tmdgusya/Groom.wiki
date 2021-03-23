@@ -26,7 +26,7 @@ CREATE TABLE User (
   password char(20) NOT NULL,
   email char(30) NOT NULL,
   created_at timestamp,
-  updated_at timestamp,
+  updated_at timestamp
 );
 
 CREATE TABLE Post (
