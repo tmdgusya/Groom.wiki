@@ -35,15 +35,15 @@ CREATE TABLE Post (
   contents text,
   created_at timestamp,
   updated_at timestamp,
-  deleted tinyint(1) NOT NULL,
+  deleted bit(1) NOT NULL,
   like_count bigint,
   author int REFERENCES User (id)
 );
 
-CREATE TABLE Comments (
+CREATE TABLE Comment (
   id int PRIMARY KEY AUTO_INCREMENT,
   contents text NOT NULL,
-  deleted tinyint(1) NOT NULL,
+  deleted bit(1) NOT NULL,
   author int REFERENCES User (id),
   post_id int REFERENCES Post (id)
 );
